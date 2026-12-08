@@ -285,6 +285,10 @@ img {
   cursor: pointer;
 }
 
+.uw.is-static:not(.is-open):not(.is-animating) {
+  cursor: default;
+}
+
 .uw:not(.is-open):not(.is-animating) .uw-shell,
 .uw:not(.is-open):not(.is-animating) .uw-client,
 .uw:not(.is-open):not(.is-animating) .uw-card {

@@ -28,6 +28,8 @@ function WinCloseIcon() {
   );
 }
 
+const canOpenCase = process.env.NODE_ENV !== "production";
+
 export function VeraxWindow({
   src = "/verax",
   windowTitle = site.useCases.windowTitle,
@@ -107,6 +109,7 @@ export function VeraxWindow({
 
   const openWin = useCallback(
     (push = true) => {
+      if (!canOpenCase) return;
       if (openRef.current || busyRef.current) return;
       busyRef.current = true;
       openRef.current = true;
@@ -208,11 +211,12 @@ export function VeraxWindow({
     frame?.addEventListener("load", onFrameLoad);
     document.addEventListener("keydown", onKey);
     window.addEventListener("message", onMessage);
-    window.addEventListener("popstate", onPop);
-    window.addEventListener("hashchange", onHash);
     window.addEventListener("resize", onResize);
-
-    if (location.hash === "#verax") openWin(false);
+    if (canOpenCase) {
+      window.addEventListener("popstate", onPop);
+      window.addEventListener("hashchange", onHash);
+      if (location.hash === "#verax") openWin(false);
+    }
 
     return () => {
       frame?.removeEventListener("load", onFrameLoad);
@@ -232,6 +236,7 @@ export function VeraxWindow({
 
   const winClass = [
     "uw",
+    canOpenCase ? "" : "is-static",
     open || animating ? "is-open" : "",
     animating ? "is-animating" : "",
     loaded && open ? "is-loaded" : "",
@@ -245,9 +250,9 @@ export function VeraxWindow({
       className={winClass}
       data-uw
       data-src={src}
-      role={open || animating ? "dialog" : "button"}
+      role={open || animating ? "dialog" : canOpenCase ? "button" : undefined}
       aria-label={open ? windowTitle : heading}
-      tabIndex={open ? -1 : 0}
+      tabIndex={canOpenCase && !open ? 0 : -1}
       style={
         box
           ? {
@@ -259,13 +264,13 @@ export function VeraxWindow({
             }
           : { visibility: "hidden" }
       }
-      onMouseEnter={loadFrame}
-      onFocus={loadFrame}
+      onMouseEnter={canOpenCase ? loadFrame : undefined}
+      onFocus={canOpenCase ? loadFrame : undefined}
       onClick={() => {
-        if (!openRef.current) openWin();
+        if (canOpenCase && !openRef.current) openWin();
       }}
       onKeyDown={(event) => {
-        if (openRef.current) return;
+        if (!canOpenCase || openRef.current) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           openWin();
