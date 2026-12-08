@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter, Jacquard_24, Tiny5 } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Rasa, Tiny5 } from "next/font/google";
+
+import { MsnContact } from "@/components/MsnContact";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,17 +15,17 @@ const tiny5 = Tiny5({
   weight: "400",
 });
 
-const jacquard = Jacquard_24({
-  variable: "--font-jacquard",
-  subsets: ["latin"],
-  weight: "400",
-});
-
 const plex = IBM_Plex_Mono({
   variable: "--font-plex",
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
+});
+
+const rasa = Rasa({
+  variable: "--font-rasa-src",
+  subsets: ["latin"],
+  weight: ["500"],
 });
 
 export const metadata: Metadata = {
@@ -43,9 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${tiny5.variable} ${jacquard.variable} ${plex.variable} h-full antialiased`}
+      className={`${inter.variable} ${tiny5.variable} ${plex.variable} ${rasa.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full min-w-0 flex-col overflow-x-clip">
+        {children}
+        <MsnContact />
+        <div className="page-grain" aria-hidden />
+      </body>
     </html>
   );
 }

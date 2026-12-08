@@ -1,3 +1,4 @@
+import { ContactTrigger } from "@/components/MsnContact";
 import { TypeCycle } from "@/components/TypeCycle";
 import { site } from "@/content/site";
 
@@ -13,15 +14,31 @@ export function ContactSection() {
           <TypeCycle phrases={site.contact.headings} />
         </span>
       </h2>
-      <p className="max-w-[767px] font-mono text-intro text-ink">
-        {site.contact.lead}
-        <a
-          href={`mailto:${site.email}`}
-          className="font-semibold italic text-link underline decoration-solid underline-offset-4"
-        >
-          {site.contact.link}
-        </a>
-      </p>
+      <div className="flex flex-wrap items-center justify-center gap-4 px-1">
+        <p className="font-mono text-intro text-ink">{site.contact.lead}</p>
+        <div className="flex items-center gap-[13px]">
+          <a
+            href={site.contact.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 transition-opacity hover:opacity-60"
+            aria-label="LinkedIn"
+          >
+            <img
+              src="/images/icon-linkedin.svg"
+              alt=""
+              width={28}
+              height={28}
+            />
+          </a>
+          <ContactTrigger
+            className="inline-flex shrink-0 transition-opacity hover:opacity-60"
+            aria-label="Send a message"
+          >
+            <img src="/images/icon-mail.svg" alt="" width={24} height={24} />
+          </ContactTrigger>
+        </div>
+      </div>
     </section>
   );
 }

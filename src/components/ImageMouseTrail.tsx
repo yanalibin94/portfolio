@@ -85,7 +85,7 @@ export default function ImageMouseTrail({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden ${className ?? ""}`}
+      className={`relative w-full overflow-visible ${className ?? ""}`}
       onMouseMove={(event: MouseEvent<HTMLDivElement>) =>
         handleOnMove(event.clientX, event.clientY)
       }

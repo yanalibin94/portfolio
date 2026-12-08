@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="top" className="flex-1">
+      <main id="top" className="min-w-0 flex-1">
         <Hero />
         <WorkExpand />
         <ContactSection />

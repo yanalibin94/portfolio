@@ -4,7 +4,8 @@ export const site = {
 
   hero: {
     greeting: "Hola",
-    name: "I'm Yana!",
+    name: "I'm Yana",
+    wordmark: "/images/hero-hola.png",
     since: "Designing since 2004",
   },
 
@@ -19,6 +20,26 @@ export const site = {
       mobileSrc: "/images/slider-top-mobile.png",
       alt: "Yana as a child",
     },
+    sticker: {
+      src: "/images/hero-sticker.png",
+      alt: "Designing since 2004",
+    },
+  },
+
+  useCases: {
+    windowTitle: "Use case",
+    title: "Verax · AI security",
+    body: "Turning shadow AI into something security teams can see, understand and control.",
+    linkLabel: "View case →",
+    href: "/verax",
+    tamagotchi: {
+      src: "/images/usecase-tamagotchi.png",
+      alt: "Axiom Security Tamagotchi, acquired by Okta",
+    },
+    cd: {
+      src: "/images/usecase-cd.png",
+      alt: "Mirato CD-R, acquired by Sayari",
+    },
   },
 
   intro:
@@ -30,8 +51,8 @@ export const site = {
       "Get Flan recipe",
       "Ask about design",
     ],
-    lead: "To view full use cases and more ",
-    link: "contact me",
+    lead: "To view full use cases and more",
+    linkedin: "https://www.linkedin.com/in/yana-libin-1648801a9/",
   },
 
   footer: {
