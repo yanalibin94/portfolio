@@ -611,3 +611,57 @@ html.uw-lock .uw-section {
   font-size: 12px;
 }
 
+/* Work stickers (Axiom / Mirato) */
+.wk-sticker {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.wk-sticker-hit {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wk-sticker-hit:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.wk-msn {
+  width: min(440px, 100%);
+}
+
+.wk-msn-card {
+  gap: 4px;
+  padding: 10px 12px;
+}
+
+.wk-msn-work {
+  margin: 6px 0 0;
+  padding-top: 8px;
+  border-top: 1px dotted #7eb6e9;
+  color: #111;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.wk-msn-foot-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wk-msn-foot-btn:hover {
+  text-decoration: underline;
+}
+

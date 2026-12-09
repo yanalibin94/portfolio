@@ -1,9 +1,14 @@
 "use client";
 
-import { useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import {
+  useRef,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 
 import { VeraxWindow } from "@/components/VeraxWindow";
+import { WorkSticker } from "@/components/WorkSticker";
 import { site } from "@/content/site";
 
 function FloatItem({
@@ -71,11 +76,14 @@ export function FloatingUseCases() {
         zIndex={4}
         className="pointer-events-auto absolute -top-[8%] w-[20%] max-w-[120px] origin-center left-[max(-10%,calc(2.5rem-(100vw-100%)/2))] sm:-top-[13%] sm:w-[21%] sm:max-w-[168px] md:-top-[17%] md:w-[22%] md:max-w-[210px]"
       >
-        <img
+        <WorkSticker
           src={useCases.cd.src}
           alt={useCases.cd.alt}
-          draggable={false}
-          className="h-auto w-full select-none"
+          name={useCases.cd.name}
+          product={useCases.cd.product}
+          years={useCases.cd.years}
+          work={useCases.cd.work}
+          acquired={useCases.cd.acquired}
         />
       </FloatItem>
 
@@ -101,11 +109,14 @@ export function FloatingUseCases() {
         zIndex={5}
         className="pointer-events-auto absolute -bottom-[12%] w-[26%] max-w-[88px] origin-center -right-[4%] sm:-bottom-[16%] sm:w-[24%] sm:max-w-[160px] sm:right-[max(-10%,calc(1.25rem-(100vw-100%)/2))] md:-bottom-[20%] md:w-[23%] md:max-w-[210px] md:right-[max(-16%,calc(1.25rem-(100vw-100%)/2))]"
       >
-        <img
+        <WorkSticker
           src={useCases.tamagotchi.src}
           alt={useCases.tamagotchi.alt}
-          draggable={false}
-          className="h-auto w-full select-none"
+          name={useCases.tamagotchi.name}
+          product={useCases.tamagotchi.product}
+          years={useCases.tamagotchi.years}
+          work={useCases.tamagotchi.work}
+          acquired={useCases.tamagotchi.acquired}
         />
       </FloatItem>
 

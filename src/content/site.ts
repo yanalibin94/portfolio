@@ -35,10 +35,20 @@ export const site = {
     tamagotchi: {
       src: "/images/usecase-tamagotchi.png",
       alt: "Axiom Security Tamagotchi, acquired by Okta",
+      name: "Axiom Security",
+      product: "Privileged access · JIT / cloud",
+      years: "Product designer · ~2 years",
+      work: "Design system and the access request / approval flows.",
+      acquired: "Acquired by Okta",
     },
     cd: {
       src: "/images/usecase-cd.png",
       alt: "Mirato CD-R, acquired by Sayari",
+      name: "Mirato",
+      product: "AI third-party risk",
+      years: "Product designer · ~1.5–2 years",
+      work: "Design system and the assessment flows risk teams already had.",
+      acquired: "Acquired by Sayari",
     },
   },
 
@@ -52,22 +62,11 @@ export const site = {
       "Ask about design",
     ],
     lead: "To view full use cases and more",
+    location: "Based in Barcelona / Tel Aviv · open to remote",
     linkedin: "https://www.linkedin.com/in/yana-libin-1648801a9/",
   },
 
   footer: {
     copyright: "© 2026 Yana Libina.",
   },
-
-  /** Images that follow the cursor on the first section. Add more paths here. */
-  trail: [
-    "/images/trail-butterfly-1.png",
-    "/images/trail-rose.png",
-    "/images/trail-butterfly-2.png",
-    "/images/trail-butterfly-3.png",
-    "/images/trail-rose-blue.png",
-    "/images/trail-rose-red.png",
-    "/images/trail-rose-pink.png",
-    "/images/trail-butterfly-4.png",
-  ],
 };

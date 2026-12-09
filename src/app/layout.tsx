@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://yanalibina.com"),
   title: "Yana Libina — Product Designer",
   description:
-    "I turn technical systems into simple, useful experiences. Product design for complex, technical products.",
+    "I turn technical systems into simple, useful experiences. I use AI to accelerate my process while keeping human insight at the core, understanding users, solving real problems, and building scalable design systems.",
   openGraph: {
     title: "Yana Libina — Product Designer",
     description:
-      "I turn technical systems into simple, useful experiences. Product design for complex, technical products.",
+      "I turn technical systems into simple, useful experiences. I use AI to accelerate my process while keeping human insight at the core, understanding users, solving real problems, and building scalable design systems.",
     type: "website",
   },
 };
