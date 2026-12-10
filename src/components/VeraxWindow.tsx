@@ -28,7 +28,7 @@ function WinCloseIcon() {
   );
 }
 
-const canOpenCase = process.env.NODE_ENV !== "production";
+const canOpenCase = true;
 
 export function VeraxWindow({
   src = "/verax",
